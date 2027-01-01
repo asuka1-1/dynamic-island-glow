@@ -41,6 +41,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe10-1.0.0.json",
    "sha256": "cb29ba2b7f211922f48e26f0a37e0ccecf43e422f0540210b703d83db34d8816"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe11",
+   "name": "GLOW-1.1 Compositing Probe",
+   "version": "1.1.0",
+   "author": "asuka1-1",
+   "description": "Read-only inspection of view and layer compositing metadata for the known aperture container children.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe11-1.1.0.json",
+   "sha256": "f44b50d8d6a260901663ef060f716d45cb319d654e6833056657f53cd1a66ba2"
   }
  ]
 }
