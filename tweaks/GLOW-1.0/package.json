@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe10",
+  "name": "GLOW-1.0 Layer Metadata Probe",
+  "version": "1.0.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Read-only layer metadata inspection for the known aperture container children.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: reads layer geometry and appearance properties from existing views. No allocation, layer/view mutation, hooks, animation, attachment, removal, or respring."
+    }
+  ]
+}
