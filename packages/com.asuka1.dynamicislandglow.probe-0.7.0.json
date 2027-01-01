@@ -1,0 +1,15 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe",
+ "name": "GLOW-0.7 Read-only Probe",
+ "version": "0.7.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Read-only device and Dynamic Island candidate-view discovery. No view creation or modification.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Read-only only: this probe does not create, attach, hide, animate, or modify views."
+  }
+ ],
+ "script": "// GLOW-0.7 — read-only runtime probe.\n// This script intentionally performs no allocations, hooks, writes, animations,\n// view attachment, view removal, or system-state changes.\n\nlog(\"[GLOW-0.7] START\", \"model=\", device.model, \"iOS=\", device.system);\n\ntry {\n  const screen = cls(\"UIScreen\").mainScreen();\n  log(\"[GLOW-0.7] screen.bounds=\", screen.bounds());\n} catch (e) {\n  log(\"[GLOW-0.7] screen query failed:\", String(e));\n}\n\n// Historical candidate name only; this is NOT assumed to exist on iOS 27.2.\n// views() is a read-only query for currently visible instances of this class.\ntry {\n  const candidates = views(\"SBSystemApertureWindow\");\n  log(\"[GLOW-0.7] historical candidate count=\", candidates.length);\n  for (let i = 0; i < candidates.length && i < 8; i++) {\n    const candidate = candidates[i];\n    try {\n      log(\"[GLOW-0.7] candidate\", i,\n          \"class=\", candidate.class().description(),\n          \"frame=\", candidate.frame(),\n          \"bounds=\", candidate.bounds(),\n          \"hidden=\", candidate.isHidden(),\n          \"alpha=\", candidate.alpha());\n    } catch (e) {\n      log(\"[GLOW-0.7] candidate detail failed:\", i, String(e));\n    }\n  }\n} catch (e) {\n  log(\"[GLOW-0.7] candidate query failed:\", String(e));\n}\n\nlog(\"[GLOW-0.7] END — read-only probe complete\");\n"
+}
