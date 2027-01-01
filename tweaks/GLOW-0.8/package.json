@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe08",
+  "name": "GLOW-0.8 View-tree Probe",
+  "version": "0.8.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Bounded read-only inspection of Dynamic Island window subviews. No view creation or modification.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: inspects at most 80 existing nodes to depth 5; never creates, attaches, hides, animates, or modifies views."
+    }
+  ]
+}
