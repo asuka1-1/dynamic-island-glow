@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe09",
+  "name": "GLOW-0.9 Container Detail Probe",
+  "version": "0.9.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Targeted bounded read-only inspection of SBSystemApertureContainerView descendants.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: locates the existing aperture container and inspects descendants within strict node/depth limits. No view or layer changes."
+    }
+  ]
+}
