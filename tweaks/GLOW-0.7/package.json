@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe",
+  "name": "GLOW-0.7 Read-only Probe",
+  "version": "0.7.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Read-only device and Dynamic Island candidate-view discovery. No view creation or modification.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: this probe does not create, attach, hide, animate, or modify views."
+    }
+  ]
+}
