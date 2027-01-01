@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe17",
+  "name": "GLOW-1.7 Selector Capability Probe",
+  "version": "1.7.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Read-only check of sibling-insertion selector availability and parent-layer metadata.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: queries selector availability and layer metadata for existing aperture containers. Never invokes insertion, allocates objects, changes properties, attaches layers, animates, removes, or resprings."
+    }
+  ]
+}
