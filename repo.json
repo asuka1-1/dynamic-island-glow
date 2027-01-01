@@ -21,6 +21,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe08-0.8.0.json",
    "sha256": "6c82581d81fd10a5f3c0ef33b3e6cb12ea371001052d8ccb7dafa7645925495f"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe09",
+   "name": "GLOW-0.9 Container Detail Probe",
+   "version": "0.9.0",
+   "author": "asuka1-1",
+   "description": "Targeted bounded read-only inspection of SBSystemApertureContainerView descendants.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe09-0.9.0.json",
+   "sha256": "435f0431c1c6e0e19596729bc018c4301f12033ea38cafe6daa30d98eeb680ea"
   }
  ]
 }
