@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe12",
+  "name": "GLOW-1.2 Parent and Sibling Probe",
+  "version": "1.2.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Bounded read-only inspection of the Dynamic Island container's ancestor and sibling view metadata.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: inspects up to 4 ancestors and 16 siblings per ancestor. No allocation, mutation, hooks, animation, attachment, removal, or respring."
+    }
+  ]
+}
