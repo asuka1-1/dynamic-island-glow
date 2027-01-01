@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe18",
+  "name": "GLOW-1.8 Method Signature Probe",
+  "version": "1.8.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Read-only inspection of Objective-C method signatures for aperture insertion selectors.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: reads method signatures and argument encodings. Never invokes insertion, allocates objects, changes properties, attaches layers, animates, removes, or resprings."
+    }
+  ]
+}
