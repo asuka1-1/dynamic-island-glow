@@ -11,6 +11,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe-0.7.0.json",
    "sha256": "95cd4d57f9433fcc39cb345d3af3cc7a7803e1138b1d5383b2aa45daec8f763d"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe08",
+   "name": "GLOW-0.8 View-tree Probe",
+   "version": "0.8.0",
+   "author": "asuka1-1",
+   "description": "Bounded read-only inspection of Dynamic Island window subviews. No view creation or modification.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe08-0.8.0.json",
+   "sha256": "6c82581d81fd10a5f3c0ef33b3e6cb12ea371001052d8ccb7dafa7645925495f"
   }
  ]
 }
