@@ -31,6 +31,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe09-0.9.0.json",
    "sha256": "435f0431c1c6e0e19596729bc018c4301f12033ea38cafe6daa30d98eeb680ea"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe10",
+   "name": "GLOW-1.0 Layer Metadata Probe",
+   "version": "1.0.0",
+   "author": "asuka1-1",
+   "description": "Read-only layer metadata inspection for the known aperture container children.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe10-1.0.0.json",
+   "sha256": "cb29ba2b7f211922f48e26f0a37e0ccecf43e422f0540210b703d83db34d8816"
   }
  ]
 }
