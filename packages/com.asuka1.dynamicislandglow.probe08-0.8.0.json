@@ -1,0 +1,15 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe08",
+ "name": "GLOW-0.8 View-tree Probe",
+ "version": "0.8.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Bounded read-only inspection of Dynamic Island window subviews. No view creation or modification.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Read-only only: inspects at most 80 existing nodes to depth 5; never creates, attaches, hides, animates, or modifies views."
+  }
+ ],
+ "script": "// GLOW-0.8 — bounded, read-only Dynamic Island view-tree probe.\n// No allocations, hooks, writes, animations, attachment, removal, or respring.\n\nlog(\"[GLOW-0.8] START\", \"model=\", device.model, \"iOS=\", device.system);\n\nlet totalNodes = 0;\nconst MAX_NODES = 80;\nconst MAX_DEPTH = 5;\n\nfunction inspectNode(node, path, depth) {\n  if (totalNodes >= MAX_NODES) {\n    return;\n  }\n  totalNodes++;\n\n  let className = \"<unavailable>\";\n  let frame = \"<unavailable>\";\n  let bounds = \"<unavailable>\";\n  let hidden = \"<unavailable>\";\n  let alpha = \"<unavailable>\";\n\n  try { className = node.class().description(); }\n  catch (e) { className = \"<class-error>\"; }\n\n  try { frame = node.frame(); }\n  catch (e) { frame = \"<frame-error>\"; }\n\n  try { bounds = node.bounds(); }\n  catch (e) { bounds = \"<bounds-error>\"; }\n\n  try { hidden = node.isHidden(); }\n  catch (e) { hidden = \"<hidden-error>\"; }\n\n  try { alpha = node.alpha(); }\n  catch (e) { alpha = \"<alpha-error>\"; }\n\n  let children = [];\n  let childCount = \"<unavailable>\";\n  try {\n    children = node.subviews();\n    childCount = children.length;\n  } catch (e) {\n    log(\"[GLOW-0.8] subviews failed\", \"path=\", path, \"error=\", String(e));\n  }\n\n  log(\"[GLOW-0.8] NODE\",\n      \"path=\", path,\n      \"depth=\", depth,\n      \"class=\", className,\n      \"frame=\", frame,\n      \"bounds=\", bounds,\n      \"hidden=\", hidden,\n      \"alpha=\", alpha,\n      \"children=\", childCount);\n\n  if (depth >= MAX_DEPTH || !Array.isArray(children)) {\n    return;\n  }\n\n  for (let i = 0; i < children.length && totalNodes < MAX_NODES; i++) {\n    inspectNode(children[i], path + \".\" + i, depth + 1);\n  }\n}\n\ntry {\n  const windows = views(\"SBSystemApertureWindow\");\n  log(\"[GLOW-0.8] window count=\", windows.length,\n      \"limits=\", \"depth\", MAX_DEPTH, \"nodes\", MAX_NODES);\n\n  for (let i = 0; i < windows.length && i < 4 && totalNodes < MAX_NODES; i++) {\n    inspectNode(windows[i], \"W\" + i, 0);\n  }\n} catch (e) {\n  log(\"[GLOW-0.8] window query failed:\", String(e));\n}\n\nlog(\"[GLOW-0.8] END\", \"nodes inspected=\", totalNodes,\n    \"limit=\", MAX_NODES);\n"
+}
