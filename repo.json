@@ -61,6 +61,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe12-1.2.0.json",
    "sha256": "af2066ab930c0388743e7e75e45b9ab83253c6a7c8499308ab2d4d7794cc0cbf"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe17",
+   "name": "GLOW-1.7 Selector Capability Probe",
+   "version": "1.7.0",
+   "author": "asuka1-1",
+   "description": "Read-only check of sibling-insertion selector availability and parent-layer metadata.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe17-1.7.0.json",
+   "sha256": "12b9041fe23d072aa141ef8c94c2ee0c9e28eddb789a3bd5b6e4a9b585b46f75"
   }
  ]
 }
