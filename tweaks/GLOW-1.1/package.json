@@ -1,0 +1,14 @@
+{
+  "id": "com.asuka1.dynamicislandglow.probe11",
+  "name": "GLOW-1.1 Compositing Probe",
+  "version": "1.1.0",
+  "author": "asuka1-1",
+  "section": "Development",
+  "description": "Read-only inspection of view and layer compositing metadata for the known aperture container children.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Read-only only: reads existing view/layer properties and sublayer counts. No allocation, mutation, hooks, animation, attachment, removal, or respring."
+    }
+  ]
+}
