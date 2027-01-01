@@ -1,0 +1,16 @@
+{
+ "name": "Dynamic Island Glow",
+ "description": "A staged, read-only-first Dynamic Island glow research package.",
+ "packages": [
+  {
+   "id": "com.asuka1.dynamicislandglow.probe",
+   "name": "GLOW-0.7 Read-only Probe",
+   "version": "0.7.0",
+   "author": "asuka1-1",
+   "description": "Read-only device and Dynamic Island candidate-view discovery. No view creation or modification.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe-0.7.0.json",
+   "sha256": "95cd4d57f9433fcc39cb345d3af3cc7a7803e1138b1d5383b2aa45daec8f763d"
+  }
+ ]
+}
