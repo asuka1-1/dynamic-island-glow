@@ -204,13 +204,13 @@
     },
     {
       "id": "com.asuka1.dynamicislandglow.glow34",
-      "name": "GLOW-3.4 Rainbow Edge Glow",
-      "version": "3.4.0",
+      "name": "GLOW-3.5 Rainbow Edge Glow",
+      "version": "3.5.0",
       "author": "asuka1-1",
-      "description": "Presentation-layer-following rainbow edge glow with a soft outward halo and conservative coordinate validation.",
+      "description": "Presentation-driven rainbow edge glow mounted above clipping ancestors so its outward halo is not clipped.",
       "section": "Tweaks",
-      "file": "packages/dev/com.asuka1.dynamicislandglow.glow34-3.4.0.json",
-      "sha256": "f968758a8a9d1f2cd61761a6206cf987f2b17157ce402e3267e732dd9c48297d"
+      "file": "packages/dev/com.asuka1.dynamicislandglow.glow34-3.5.0.json",
+      "sha256": "REPLACE_HASH"
     }
   ]
 }
