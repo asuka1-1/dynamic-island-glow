@@ -101,6 +101,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe20-2.0.0.json",
    "sha256": "c85e339f6764cd0f21957355cc2019e56b4b817033141538ce4d6bdc74bbb307"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe21",
+   "name": "GLOW-2.1 Detached Layer Construction Probe",
+   "version": "2.1.0",
+   "author": "asuka1-1",
+   "description": "Constructs and configures detached Core Animation objects only; no view attachment or visible animation.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe21-2.1.0.json",
+   "sha256": "cbf76a6ed761b3fb6f1aba8bc444db93b9368f0c570d0f33d5333676409b9869"
   }
  ]
 }
