@@ -200,7 +200,7 @@
       "description": "Development-only bounded 12-second comparison of UIKit and Core Animation coordinate conversions for the Dynamic Island candidate. No hooks or visual changes.",
       "section": "Development",
       "file": "packages/dev/com.asuka1.dynamicislandglow.glow33coords-3.3.0.json",
-      "sha256": "4edb28da0ab02d1f676b2be8fc65d072106ed9484aa01c9ec996a450e3d045a3"
+      "sha256": "6810aa673be0399e8ccb9b9240736a306e367743dfb85ce3e2a6039e506c3c18"
     }
   ]
 }
