@@ -1,0 +1,15 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe23",
+ "name": "GLOW-2.3 Detached Setter Readback Probe",
+ "version": "2.3.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Invokes a small set of Core Animation setters on detached objects and verifies values by reading them back. No attachment or animation.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Only detached CAGradientLayer and CABasicAnimation objects are changed. No layer is attached, no animation is started, and no system view is modified."
+  }
+ ],
+ "script": "// GLOW-2.3 — detached setter invocation and readback probe.\n// Uses fresh detached objects only. No layer attachment, animation start, or UI mutation.\nlog(\"[GLOW-2.3] START\", \"model=\", device.model, \"iOS=\", device.system);\nfunction cn(v){try{return v.class().description();}catch(e){return \"<unknown>\";}}\nfunction run(label, obj, setter, value, getter, expected, compare){\n  try{\n    if(!obj.respondsToSelector_(setter)) throw new Error(\"setter unavailable: \"+setter);\n    if(!obj.respondsToSelector_(getter)) throw new Error(\"getter unavailable: \"+getter);\n    obj[setter.replace(/:/g,\"_\")](value);\n    const actual=obj[getter.replace(/:/g,\"_\")]();\n    const ok=compare(actual,expected);\n    log(\"[GLOW-2.3] CHECK\",label,\"actual=\",String(actual),\"expected=\",String(expected),\"match=\",String(ok));\n    if(!ok) log(\"[GLOW-2.3] MISMATCH\",label);\n  }catch(e){log(\"[GLOW-2.3] ERROR\",label,String(e));}\n}\ntry{\n  const G=cls(\"CAGradientLayer\"), A=cls(\"CABasicAnimation\");\n  if(!G||!A) throw new Error(\"required class missing\");\n  const gradient=G.layer(), anim=A.animationWithKeyPath_(\"opacity\");\n  if(!gradient||!anim) throw new Error(\"detached factory returned nil\");\n  log(\"[GLOW-2.3] FACTORY\",\"gradient=\"+cn(gradient),\"animation=\"+cn(anim));\n\n  run(\"gradient.type\",gradient,\"setType:\",\"conic\",\"type\",\"conic\",\n      (a,b)=>String(a)===String(b));\n  run(\"animation.duration\",anim,\"setDuration:\",4.25,\"duration\",4.25,\n      (a,b)=>Math.abs(Number(a)-b)<0.001);\n  run(\"animation.repeatCount\",anim,\"setRepeatCount:\",2.0,\"repeatCount\",2.0,\n      (a,b)=>Math.abs(Number(a)-b)<0.001);\n  run(\"animation.autoreverses\",anim,\"setAutoreverses:\",true,\"autoreverses\",true,\n      (a,b)=>String(a)===String(b));\n\n  log(\"[GLOW-2.3] END detached setter/readback checks only; nothing attached or animated\");\n}catch(e){log(\"[GLOW-2.3] FATAL\",String(e));}\n"
+}
