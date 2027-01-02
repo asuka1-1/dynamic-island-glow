@@ -161,6 +161,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe25-2.5.0.json",
    "sha256": "abf0669073c2e123863d6147f8c1c19cb1839e9f69488964769488b455d6407f"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.glow30",
+   "name": "GLOW-3.0 Rainbow Edge Glow",
+   "version": "3.0.0",
+   "author": "asuka1-1",
+   "description": "First visible Dynamic Island rainbow edge-glow trial with a soft halo and a 3.6-second breathing animation. Non-interactive overlay; aborts before mounting if detached preflight fails.",
+   "section": "Tweaks",
+   "file": "packages/com.asuka1.dynamicislandglow.glow30-3.0.0.json",
+   "sha256": "c47b537fe6577bf659f369824b89ed86c22c333d99c1b6fdf5ca34e604c1b534"
   }
  ]
 }
