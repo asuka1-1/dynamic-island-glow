@@ -20,11 +20,11 @@ The candidate is rediscovered on each sample rather than retaining a potentially
 
 ## Not yet established
 
-- No JavaScript engine syntax check or device execution has been performed in this commit.
-- No package metadata or repository index entry has been added.
-- No installation or device permission is being requested by this source-only commit.
+- JavaScript syntax parsing passed with the repository source fetched back from GitHub.
+- A Development-section package and matching repository index entry have been created; the indexed SHA-256 was independently recomputed and matched the package bytes.
+- No device execution has been performed. The package is prepared but has not been installed or authorized for installation.
 - The probe cannot by itself prove that presentation-layer geometry matches the physical Dynamic Island edge; it only collects comparable coordinate-space observations.
 
 ## Gate before packaging
 
-Before creating an installable dev package, perform a static syntax/structure check, verify the exact candidate class against the GLOW-3.1 log, inspect the generated package JSON/hash, and review the expected log volume. Device installation and execution remain a separate, explicitly authorized step.
+Before device use, review the short log output and confirm the candidate class/path against the original GLOW-3.1 log. The package is now indexed on the development branch. Device installation and execution remain a separate, explicitly authorized step.
