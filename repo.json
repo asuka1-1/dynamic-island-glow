@@ -131,6 +131,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe23-2.3.0.json",
    "sha256": "9756eb22ac11a6b952305977506bf8ea7ae0afbba5014236e867e7b55686184f"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe24",
+   "name": "GLOW-2.4 Detached Array and Object Setter Probe",
+   "version": "2.4.0",
+   "author": "asuka1-1",
+   "description": "Verifies detached array and object-argument Core Animation setters by reading values back. No attachment or animation.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe24-2.4.0.json",
+   "sha256": "342a33c872664819f3f6d20054e8c93fb000138b8fc7278783edadcd1df9ee0f"
   }
  ]
 }
