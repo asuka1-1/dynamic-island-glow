@@ -204,13 +204,13 @@
     },
     {
       "id": "com.asuka1.dynamicislandglow.glow34",
-      "name": "GLOW-3.5 Rainbow Edge Glow",
-      "version": "3.5.0",
+      "name": "GLOW-3.5.1 Rainbow Edge Glow Diagnostics",
+      "version": "3.5.1",
       "author": "asuka1-1",
-      "description": "Presentation-driven rainbow edge glow mounted above clipping ancestors so its outward halo is not clipped.",
+      "description": "GLOW-3.5.1 adds concise diagnostics for target discovery, unclipped ancestor selection, coordinate conversion, and overlay mounting.",
       "section": "Tweaks",
-      "file": "packages/dev/com.asuka1.dynamicislandglow.glow34-3.5.0.json",
-      "sha256": "3514f32f422dad06d32feab781453dd376293cab27501a38672585a977a617fa"
+      "file": "packages/dev/com.asuka1.dynamicislandglow.glow34-3.5.1.json",
+      "sha256": "f408061b5ade1f277b74b6cf9805c1089e47cbfef2a078261224ee3304e40c22"
     }
   ]
 }
