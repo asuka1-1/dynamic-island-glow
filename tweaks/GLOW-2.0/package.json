@@ -1,0 +1,1 @@
+{"id":"com.asuka1.dynamicislandglow.probe20","name":"GLOW-2.0 Core Animation Capability Probe","version":"2.0.0","author":"asuka1-1","section":"Development","description":"Read-only check of Core Animation classes, selectors, and method metadata. No allocation or visual changes."}
