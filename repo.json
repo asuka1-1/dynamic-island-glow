@@ -81,6 +81,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe18-1.8.0.json",
    "sha256": "9b57939c86cc5d4dba438ee86b1c87433fd67351af7b7a09230160cb388a5493"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe19",
+   "name": "GLOW-1.9 Minimal View Mount Test",
+   "version": "1.9.0",
+   "author": "asuka1-1",
+   "description": "Authorized minimal transparent UIView insertion/removal test. No glow or animation.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe19-1.9.0.json",
+   "sha256": "ab4f53bf090fa8d11e6b7c659e6c8e9a1c70c75ee4ab9848bb06c129caab6407"
   }
  ]
 }
