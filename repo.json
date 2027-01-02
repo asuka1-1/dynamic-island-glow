@@ -140,7 +140,7 @@
    "description": "Verifies detached array and object-argument Core Animation setters by reading values back. No attachment or animation.",
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe24-2.4.0.json",
-   "sha256": "341990ca6e25c0d97978bcd7df45f4fc96fc48194e1a6eaf7333c88234a7d9c2"
+   "sha256": "9f7611aa4d79eb8bfae65935dbe06bc2a3cf0d65d6da173db562296c7fa7bfdb"
   }
  ]
 }
