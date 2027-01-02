@@ -44,7 +44,7 @@ function tick(){
  try{
   let t=cachedTarget;if(!t||Date.now()>=nextSearch){t=findTarget();cachedTarget=t;nextSearch=Date.now()+500;}if(!t){hide("target-missing-or-ambiguous");return;}
   const g=resolveGeometry(t);if(!g){hide("coordinate-validation-failed");return;}
-  if(!overlay||!started||parentView!==t.parent||targetView!==t.view){if(overlay)cleanup("target-changed");mount(t,g);started=true;return;}
+  if(!overlay||!started||parentView!==t.parent||targetView!==t.view){if(overlay){try{overlay.removeFromSuperview();}catch(e){}overlay=null;parentView=null;targetView=null;glowLayer=null;gradientLayer=null;ringMask=null;lastVisible=false;started=false;}mount(t,g);started=true;return;}
   overlay.setFrame_([g[0]-MARGIN,g[1]-MARGIN,g[2]+2*MARGIN,g[3]+2*MARGIN]);
   if(Math.abs(g[2]-lastW)>0.35||Math.abs(g[3]-lastH)>0.35){const p=pathFor(g[2],g[3]),r=[0,0,g[2]+2*MARGIN,g[3]+2*MARGIN];ringMask.setFrame_(r);ringMask.setPath_(p);glowLayer.setFrame_(r);glowLayer.setPath_(p);gradientLayer.setFrame_(r);lastW=g[2];lastH=g[3];}
   if(!lastVisible){overlay.setHidden_(false);lastVisible=true;}
