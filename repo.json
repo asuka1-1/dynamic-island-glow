@@ -121,6 +121,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe22-2.2.0.json",
    "sha256": "3f6a26a76a35309457d79d6819212d7de97374328efae368161271109877f852"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe23",
+   "name": "GLOW-2.3 Detached Setter Readback Probe",
+   "version": "2.3.0",
+   "author": "asuka1-1",
+   "description": "Invokes a small set of Core Animation setters on detached objects and verifies values by reading them back. No attachment or animation.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe23-2.3.0.json",
+   "sha256": "9756eb22ac11a6b952305977506bf8ea7ae0afbba5014236e867e7b55686184f"
   }
  ]
 }
