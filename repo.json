@@ -111,6 +111,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe21-2.1.0.json",
    "sha256": "cbf76a6ed761b3fb6f1aba8bc444db93b9368f0c570d0f33d5333676409b9869"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe22",
+   "name": "GLOW-2.2 Instance Bridge Verification",
+   "version": "2.2.0",
+   "author": "asuka1-1",
+   "description": "Read-only instance-side verification of Core Animation selectors and signatures. No setters or visual changes.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe22-2.2.0.json",
+   "sha256": "3f6a26a76a35309457d79d6819212d7de97374328efae368161271109877f852"
   }
  ]
 }
