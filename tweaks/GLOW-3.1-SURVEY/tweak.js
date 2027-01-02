@@ -84,8 +84,7 @@ function inspect(root, parent) {
       } catch (e) {}
       records.push({
         key: path, name, layerName, hidden: hidden === null ? "?" : !!hidden,
-        alpha, bounds: b, radius, parentRect: inParent,
-        convertedSelector: converted !== null
+        alpha, bounds: b, radius, parentRect: inParent
       });
     }
     let kids = [];
