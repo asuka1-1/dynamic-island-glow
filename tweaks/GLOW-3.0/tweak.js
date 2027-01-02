@@ -232,19 +232,20 @@ function startEffect() {
 
     detached.view.setFrame_([f[0] - MARGIN, f[1] - MARGIN,
       f[2] + MARGIN * 2, f[3] + MARGIN * 2]);
-    // Register process-exit cleanup before the first visible mutation.
-    whenGone(detached.view, "removeFromSuperview", 0);
-    parent.insertSubview_belowSubview_(detached.view, target.view);
-    const actualParent = detached.view.superview();
-    if (!actualParent || !actualParent.isEqual_(parent))
-      throw new Error("overlay insertion did not report the expected parent");
-
+    // Publish cleanup references before insertion, so even a partially successful
+    // insertion is removable from the catch path.
     overlay = detached.view;
     parentView = parent;
     containerView = target.view;
     glowLayer = detached.glow;
     gradientLayer = detached.gradient;
     ringMask = detached.mask;
+    // Register process-exit cleanup before the first visible mutation.
+    whenGone(detached.view, "removeFromSuperview", 0);
+    parent.insertSubview_belowSubview_(detached.view, target.view);
+    const actualParent = detached.view.superview();
+    if (!actualParent || !actualParent.isEqual_(parent))
+      throw new Error("overlay insertion did not report the expected parent");
     glowTimer = every(1.0, () => {
       try { syncGeometry(); } catch (e) {
         log("[GLOW-3.0] GEOMETRY-ERROR", String(e));
