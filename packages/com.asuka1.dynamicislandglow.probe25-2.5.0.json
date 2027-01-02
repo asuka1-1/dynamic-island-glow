@@ -1,0 +1,15 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe25",
+ "name": "GLOW-2.5 Detached Color Array Probe",
+ "version": "2.5.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Verifies detached CAGradientLayer CGColor-array setter and readback. No attachment or animation.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Detached objects only. No layer is attached, no animation is started, and no system view is modified."
+  }
+ ],
+ "script": "// GLOW-2.5 — detached CGColor array setter/readback probe.\n// Creates colors and a gradient layer only. No attachment, animation, or system UI mutation.\nlog(\"[GLOW-2.5] START\", \"model=\", device.model, \"iOS=\", device.system);\nfunction cn(v){try{return v.class().description();}catch(e){return \"<unknown>\";}}\ntry{\n  const G=cls(\"CAGradientLayer\"), U=cls(\"UIColor\");\n  if(!G||!U) throw new Error(\"required class missing\");\n  const gradient=G.layer();\n  if(!gradient) throw new Error(\"gradient factory returned nil\");\n  log(\"[GLOW-2.5] FACTORY gradient=\"+cn(gradient));\n  const colors=[\n    U.colorWithRed_green_blue_alpha_(1,0,0,1).CGColor(),\n    U.colorWithRed_green_blue_alpha_(0,1,0,1).CGColor(),\n    U.colorWithRed_green_blue_alpha_(0,0,1,1).CGColor(),\n    U.colorWithRed_green_blue_alpha_(1,0,1,1).CGColor()\n  ];\n  if(colors.some(c=>!c)) throw new Error(\"one or more CGColor getters returned nil\");\n  log(\"[GLOW-2.5] COLORS created=4 classes=\"+colors.map(cn).join(\"|\"));\n  if(!gradient.respondsToSelector_(\"setColors:\")||!gradient.respondsToSelector_(\"colors\"))\n    throw new Error(\"colors selector unavailable\");\n  gradient.setColors_(colors);\n  log(\"[GLOW-2.5] SETTER invoked=true\");\n  const actual=gradient.colors();\n  const isArray=Array.isArray(actual);\n  const length=(actual&&typeof actual.length===\"number\")?Number(actual.length):-1;\n  log(\"[GLOW-2.5] ARRAY-INFO isArray=\"+String(isArray)+\" typeof=\"+typeof actual+\" length=\"+String(length));\n  if(!isArray||length<0) throw new Error(\"colors readback is not a JavaScript array\");\n  if(length!==4) throw new Error(\"colors readback length mismatch: \"+length);\n  let valid=0, equal=0;\n  for(let i=0;i<4;i++){\n    const item=actual[i];\n    const hasEqual=!!item&&!!item.respondsToSelector_&&item.respondsToSelector_(\"isEqual:\");\n    let same=false;\n    if(hasEqual){try{same=!!item.isEqual_(colors[i]);}catch(e){}}\n    if(item) valid++;\n    if(same) equal++;\n    log(\"[GLOW-2.5] COLOR-ITEM index=\"+i+\" class=\"+cn(item)+\" nonNil=\"+String(!!item)+\" equalityCheck=\"+String(hasEqual)+\" equal=\"+String(same));\n  }\n  log(\"[GLOW-2.5] CHECK colors.length actual=\"+length+\" expected=4 match=\"+String(length===4));\n  log(\"[GLOW-2.5] CHECK colors.nonNil actual=\"+valid+\" expected=4 match=\"+String(valid===4));\n  log(\"[GLOW-2.5] CHECK colors.identityEquality actual=\"+equal+\" expected=4 match=\"+String(equal===4));\n  log(\"[GLOW-2.5] END detached color-array check only; nothing attached or animated\");\n}catch(e){log(\"[GLOW-2.5] ERROR\",String(e));}\n"
+}
