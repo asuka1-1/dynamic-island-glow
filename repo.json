@@ -210,7 +210,7 @@
       "description": "GLOW-3.5.1 adds concise diagnostics for target discovery, unclipped ancestor selection, coordinate conversion, and overlay mounting.",
       "section": "Tweaks",
       "file": "packages/dev/com.asuka1.dynamicislandglow.glow34-3.5.1.json",
-      "sha256": "3da43dd8b920c2232ac438635c58db30afc5447190bc2a25d836ddd5085cb870"
+      "sha256": "f408061b5ade1f277b74b6cf9805c1089e47cbfef2a078261224ee3304e40c22"
     }
   ]
 }
