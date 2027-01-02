@@ -1,0 +1,14 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe241",
+ "name": "GLOW-2.4.1 Array Readback Probe",
+ "version": "2.4.1",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Verifies detached Core Animation array and object setters with JavaScript-array readback diagnostics. No attachment or animation.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Detached objects only. No layer is attached, no animation is started, and no system view is modified."
+  }
+ ]
+}
