@@ -91,6 +91,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe19-1.9.0.json",
    "sha256": "ab4f53bf090fa8d11e6b7c659e6c8e9a1c70c75ee4ab9848bb06c129caab6407"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe20",
+   "name": "GLOW-2.0 Core Animation Capability Probe",
+   "version": "2.0.0",
+   "author": "asuka1-1",
+   "description": "Read-only check of Core Animation classes, selectors, and method metadata. No allocation or visual changes.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe20-2.0.0.json",
+   "sha256": "e8a92700ca173a7304e85b864eb6fa2aa30216cdba06d21047f17ff6e389589c"
   }
  ]
 }
