@@ -1,0 +1,1 @@
+{"id":"com.asuka1.dynamicislandglow.probe21","name":"GLOW-2.1 Detached Layer Construction Probe","version":"2.1.0","author":"asuka1-1","section":"Development","description":"Constructs and configures detached Core Animation objects only; no view attachment or visible animation."}
