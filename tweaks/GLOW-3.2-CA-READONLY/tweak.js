@@ -1,5 +1,5 @@
 // GLOW-3.2 — bounded, read-only Core Animation observation.
-// Source-only experiment. No hooks, overlays, setters, animation changes, or global hook-gate calls.
+// Development-only diagnostic package. No hooks, overlays, setters, animation changes, or global hook-gate calls.
 // Exact candidate class only; bounded tree walk; 12 seconds maximum.
 
 const TAG = "[GLOW-3.2-CA]";
