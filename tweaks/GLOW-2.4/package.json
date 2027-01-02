@@ -1,0 +1,14 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe24",
+ "name": "GLOW-2.4 Detached Array and Object Setter Probe",
+ "version": "2.4.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Verifies detached array and object-argument Core Animation setters by reading values back. No attachment or animation.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Only detached Core Animation objects are changed. No layer is attached, no animation is started, and no system view is modified."
+  }
+ ]
+}
