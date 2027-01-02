@@ -77,7 +77,6 @@ function inspect(root, parent) {
     const capsuleSized = b && b[2] >= 45 && b[2] <= 420 && b[3] >= 14 && b[3] <= 110;
     const rounded = radius !== null && radius >= 1 && capsuleSized;
     if (named || rounded) {
-      const converted = b ? rect4(safeCall(v, "convertRect:toView:") /* selector probe only */) : null;
       let inParent = null;
       try {
         if (b && v.respondsToSelector_("convertRect:toView:"))
