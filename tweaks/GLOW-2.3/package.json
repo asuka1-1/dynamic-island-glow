@@ -1,0 +1,14 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe23",
+ "name": "GLOW-2.3 Detached Setter Readback Probe",
+ "version": "2.3.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Invokes a small set of Core Animation setters on detached objects and verifies values by reading them back. No attachment or animation.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Only detached CAGradientLayer and CABasicAnimation objects are changed. No layer is attached, no animation is started, and no system view is modified."
+  }
+ ]
+}
