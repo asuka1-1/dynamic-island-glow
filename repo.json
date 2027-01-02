@@ -171,6 +171,16 @@
    "section": "Tweaks",
    "file": "packages/com.asuka1.dynamicislandglow.glow30-3.0.0.json",
    "sha256": "21c207b6809f13ab9a1ab6cd9e52646de140d218c0e44b65ab6c351c7a6cae08"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.glow31survey",
+   "name": "GLOW-3.1 Geometry Survey",
+   "version": "3.1.0",
+   "author": "asuka1-1",
+   "description": "Development-only bounded 24-second read-only survey of Dynamic Island candidate geometry. No overlay, hooks, or view/layer mutations.",
+   "section": "Development",
+   "file": "packages/dev/com.asuka1.dynamicislandglow.glow31survey-3.1.0.json",
+   "sha256": "0801b543d0e44661cfc34eed1bedfd86b7351e9c2c8fee57acfbaadf9e724539"
   }
  ]
 }
