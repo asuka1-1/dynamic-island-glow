@@ -181,6 +181,16 @@
    "section": "Development",
    "file": "packages/dev/com.asuka1.dynamicislandglow.glow31survey-3.1.0.json",
    "sha256": "0801b543d0e44661cfc34eed1bedfd86b7351e9c2c8fee57acfbaadf9e724539"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.glow32ca",
+   "name": "GLOW-3.2 Core Animation Read-only Probe",
+   "version": "3.2.0",
+   "author": "asuka1-1",
+   "description": "Development-only bounded 12-second read-only observation of the Dynamic Island candidate's model and presentation layer geometry. No hooks or visual changes.",
+   "section": "Development",
+   "file": "packages/dev/com.asuka1.dynamicislandglow.glow32ca-3.2.0.json",
+   "sha256": "a844dbd97968fb81627a349bd7eeaba60e21acab14e64aac233eba621d152bbf"
   }
  ]
 }
