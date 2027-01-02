@@ -141,6 +141,16 @@
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe24-2.4.0.json",
    "sha256": "9f7611aa4d79eb8bfae65935dbe06bc2a3cf0d65d6da173db562296c7fa7bfdb"
+  },
+  {
+   "id": "com.asuka1.dynamicislandglow.probe241",
+   "name": "GLOW-2.4.1 Array Readback Probe",
+   "version": "2.4.1",
+   "author": "asuka1-1",
+   "description": "Verifies detached Core Animation array and object setters with JavaScript-array readback diagnostics. No attachment or animation.",
+   "section": "Development",
+   "file": "packages/com.asuka1.dynamicislandglow.probe241-2.4.1.json",
+   "sha256": "69c1f7d0f72bb13a4a9104ca5b735ea1bd65b4440f9654d7b2e699f2a048541a"
   }
  ]
 }
