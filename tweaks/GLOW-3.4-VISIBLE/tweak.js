@@ -1,6 +1,6 @@
 // GLOW-3.4 — presentation-driven visible rainbow edge glow.
 const TAG=0x474c4f57,MARGIN=9,STROKE=2.0,TICK=0.033,TARGET="_SBSystemApertureContentBorderView";
-let enabled=true,overlay=null,parentView=null,targetView=null,glowLayer=null,gradientLayer=null,ringMask=null,timer=null,lastW=0,lastH=0,lastVisible=false,started=false;
+let enabled=true,overlay=null,parentView=null,targetView=null,glowLayer=null,gradientLayer=null,ringMask=null,timer=null,lastW=0,lastH=0,lastVisible=false,started=false,cachedTarget=null,nextSearch=0;
 function cn(v){try{return String(v.class().description());}catch(e){return "?";}}
 function safe(o,m,args){try{if(!o||!o.respondsToSelector_(m))return null;return o[m.replace(/:/g,"_")](...(args||[]));}catch(e){return null;}}
 function arr(v,n){if(!Array.isArray(v)||v.length!==n)return null;const a=v.map(Number);return a.every(Number.isFinite)?a:null;}
@@ -25,7 +25,7 @@ function build(w,h){
  return {view,gradient,mask,halo};
 }
 function hide(reason){if(overlay&&lastVisible){try{overlay.setHidden_(true);}catch(e){}lastVisible=false;log("[GLOW-3.4] HIDE "+reason);}}
-function cleanup(reason){if(timer){try{timer();}catch(e){}timer=null;}if(overlay){try{overlay.removeFromSuperview();}catch(e){}}overlay=null;parentView=null;targetView=null;glowLayer=null;gradientLayer=null;ringMask=null;lastVisible=false;started=false;log("[GLOW-3.4] CLEANUP "+reason);}
+function cleanup(reason){if(timer){try{timer();}catch(e){}timer=null;}cachedTarget=null;nextSearch=0;if(overlay){try{overlay.removeFromSuperview();}catch(e){}}overlay=null;parentView=null;targetView=null;glowLayer=null;gradientLayer=null;ringMask=null;lastVisible=false;started=false;log("[GLOW-3.4] CLEANUP "+reason);}
 function resolveGeometry(t){
  const v=t.view,p=t.parent,model=safe(v,"layer"),pres=safe(model,"presentationLayer"),bounds=arr(safe(pres,"bounds"),4),parentLayer=safe(p,"layer");if(!pres||!bounds||!parentLayer)return null;
  const converted=arr(safe(pres,"convertRect:toLayer:",[bounds,parentLayer]),4),pb=arr(safe(p,"bounds"),4);if(!validRect(converted)||!pb)return null;
@@ -42,7 +42,7 @@ function mount(t,g){
 function tick(){
  if(!enabled)return;
  try{
-  const t=findTarget();if(!t){hide("target-missing-or-ambiguous");return;}
+  let t=cachedTarget;if(!t||Date.now()>=nextSearch){t=findTarget();cachedTarget=t;nextSearch=Date.now()+500;}if(!t){hide("target-missing-or-ambiguous");return;}
   const g=resolveGeometry(t);if(!g){hide("coordinate-validation-failed");return;}
   if(!overlay||!started||parentView!==t.parent||targetView!==t.view){if(overlay)cleanup("target-changed");mount(t,g);started=true;return;}
   overlay.setFrame_([g[0]-MARGIN,g[1]-MARGIN,g[2]+2*MARGIN,g[3]+2*MARGIN]);
