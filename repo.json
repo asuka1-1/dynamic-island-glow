@@ -190,7 +190,7 @@
    "description": "Development-only bounded 12-second read-only observation of the Dynamic Island candidate's model and presentation layer geometry. No hooks or visual changes.",
    "section": "Development",
    "file": "packages/dev/com.asuka1.dynamicislandglow.glow32ca-3.2.0.json",
-   "sha256": "134d7abfab91b568b785fbdfd2a6cc5a7eda7b067cbaa856934825b48ea686dc"
+   "sha256": "99dba033f761c97cc147671d0d7ca72c3bf92651fc40ff05043ac8ea2bbf6824"
   }
  ]
 }
