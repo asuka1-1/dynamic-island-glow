@@ -100,7 +100,7 @@
    "description": "Read-only check of Core Animation classes, selectors, and method metadata. No allocation or visual changes.",
    "section": "Development",
    "file": "packages/com.asuka1.dynamicislandglow.probe20-2.0.0.json",
-   "sha256": "e0e92d64d03ad2a31f19747dfb0cd37f056638df36f17aed01d3129eefc88a5c"
+   "sha256": "c85e339f6764cd0f21957355cc2019e56b4b817033141538ce4d6bdc74bbb307"
   }
  ]
 }
