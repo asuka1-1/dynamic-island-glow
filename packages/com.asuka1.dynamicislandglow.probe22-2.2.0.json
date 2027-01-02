@@ -1,0 +1,15 @@
+{
+ "id": "com.asuka1.dynamicislandglow.probe22",
+ "name": "GLOW-2.2 Instance Bridge Verification",
+ "version": "2.2.0",
+ "author": "asuka1-1",
+ "section": "Development",
+ "description": "Verifies Core Animation instance-side selectors and signatures. No setters, attachment, animation, or respring.",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Creates detached layer/animation objects and reads instance method availability/signatures only. Does not call setters or display any effect."
+  }
+ ],
+ "script": "// GLOW-2.2 — instance-side Objective-C bridge verification.\n// Read-only after factory construction: no setters, no layer attachment, no animation.\nlog(\"[GLOW-2.2] START\", \"model=\", device.model, \"iOS=\", device.system);\nfunction cn(v){try{return v.class().description();}catch(e){return \"<unknown>\";}}\nfunction check(label, obj, clsObj, selector){\n  let responds=\"ERR\", classResponds=\"ERR\", signature=\"nil\";\n  try{responds=String(obj.respondsToSelector_(selector));}catch(e){responds=\"ERROR:\"+String(e);}\n  try{classResponds=String(clsObj.instancesRespondToSelector_(selector));}catch(e){classResponds=\"ERROR:\"+String(e);}\n  try{\n    const s=obj.methodSignatureForSelector_(selector);\n    if(s){\n      const n=Number(s.numberOfArguments()), a=[];\n      for(let i=0;i<n&&i<8;i++) a.push(String(s.getArgumentTypeAtIndex_(i)));\n      signature=\"argc=\"+n+\" types=\"+a.join(\",\")+\" ret=\"+String(s.methodReturnType());\n    }\n  }catch(e){signature=\"ERROR:\"+String(e);}\n  log(\"[GLOW-2.2] METHOD\",label,selector,\"instanceResponds=\",responds,\n      \"classInstancesRespond=\",classResponds,\"signature=\",signature);\n}\ntry{\n  const G=cls(\"CAGradientLayer\"), S=cls(\"CAShapeLayer\"), A=cls(\"CABasicAnimation\");\n  if(!G||!S||!A) throw new Error(\"required class missing\");\n  const gradient=G.layer(), shape=S.layer(), anim=A.animationWithKeyPath_(\"opacity\");\n  if(!gradient||!shape||!anim) throw new Error(\"factory returned nil\");\n  log(\"[GLOW-2.2] FACTORY\",\n      \"gradient=\"+cn(gradient),\"shape=\"+cn(shape),\"animation=\"+cn(anim));\n  [\n    [\"gradient\",gradient,G,\"setType:\"],\n    [\"gradient\",gradient,G,\"setColors:\"],\n    [\"gradient\",gradient,G,\"setLocations:\"],\n    [\"shape\",shape,S,\"setPath:\"],\n    [\"animation\",anim,A,\"setFromValue:\"],\n    [\"animation\",anim,A,\"setToValue:\"],\n    [\"animation\",anim,A,\"setDuration:\"],\n    [\"animation\",anim,A,\"setRepeatCount:\"],\n    [\"animation\",anim,A,\"setAutoreverses:\"],\n    [\"animation\",anim,A,\"setTimingFunction:\"],\n    [\"animation\",anim,A,\"setRemovedOnCompletion:\"]\n  ].forEach(x=>check(x[0],x[1],x[2],x[3]));\n  log(\"[GLOW-2.2] END read-only instance checks; no setters invoked\");\n}catch(e){log(\"[GLOW-2.2] FATAL\",String(e));}\n"
+}
